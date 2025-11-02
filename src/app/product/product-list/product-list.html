@@ -1,0 +1,52 @@
+<!-- <div *ngFor="let product of products">
+  <mat-card class="product-card" appearance="outlined">
+    <img mat-card-image src="assets/images/{{ product.image_url }}" />
+
+    <mat-card-content>
+      <mat-card-title>{{ product.name }}</mat-card-title>
+      <mat-card-subtitle>{{ product.price | currency : 'USD' }}</mat-card-subtitle>
+    </mat-card-content>
+  </mat-card>
+</div> -->
+
+<!-- <h2>Our Latest Collection</h2>
+<div class="product-container">
+  <mat-card class="product-card" appearance="outlined" *ngFor="let product of products">
+    <img mat-card-image src="assets/images/{{ product.image_url }}" />
+    <mat-card-content>
+      <mat-card-title>{{ product.name }}</mat-card-title>
+      <mat-card-subtitle>{{ product.price | currency : 'USD' }}</mat-card-subtitle>
+    </mat-card-content>
+  </mat-card>
+</div> -->
+
+<div class="container">
+  <h2>Our Latest Collection</h2>
+
+  <mat-form-field>
+    <input matInput placeholder="Search Here" (keyup)="applyFilter($event)" />
+  </mat-form-field>
+
+  <mat-form-field class="sort-dropdown">
+    <mat-select placeholder="Sort" (selectionChange)="sortProduct($event.value)">
+      <mat-option value="priceLowHigh">Price: Low to high</mat-option>
+      <mat-option value="priceHighLow">Price: High to low</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div *ngIf="filteredProduct.length > 0; else noMatch"></div>
+
+  <div class="product-container">
+    <mat-card class="product-card" appearance="outlined" *ngFor="let product of filteredProduct">
+      <img mat-card-image src="assets/images/{{ product.image_url }}" />
+      <mat-card-content>
+        <mat-card-title>{{ product.name }}</mat-card-title>
+        <mat-card-subtitle>{{ product.price | currency : 'USD' }}</mat-card-subtitle>
+      </mat-card-content>
+      <button (click)="addToCart(product)">Add to cart</button>
+    </mat-card>
+  </div>
+</div>
+<ng-template #noMatch>
+  <p class="no-results">No match found.</p>
+</ng-template>
